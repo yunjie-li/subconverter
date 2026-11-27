@@ -20,7 +20,7 @@ services:
       driver: local
       options: {max-size: "5m", max-file: "2"}
   public-converter:
-    image: wwmm/subconverter:20261105
+    image: wwmm/subconverter:20261127-anytls-sni
     container_name: wwmm-sub-public
     restart: unless-stopped
     environment:
@@ -41,7 +41,7 @@ services:
     security_opt: [no-new-privileges:true]
     logging: {driver: none}
   private-converter:
-    image: wwmm/subconverter:20261105
+    image: wwmm/subconverter:20261127-anytls-sni
     container_name: wwmm-sub-private
     restart: unless-stopped
     environment:

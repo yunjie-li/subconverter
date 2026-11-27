@@ -571,7 +571,7 @@ proxyToClash(std::vector<Proxy> &nodes, YAML::Node &yamlnode, const ProxyGroupCo
                 if (!udp.is_undef()) {
                     singleproxy["udp"] = udp.get();
                 }
-                if (!x.ServerName.empty()) {
+                if (!x.SNI.empty()) {
                     singleproxy["sni"] = x.SNI;
                 }
                 if (!scv.is_undef())
@@ -2311,8 +2311,8 @@ proxyToLoon(std::vector<Proxy> &nodes, const std::string &base_conf,
                 break;
             case ProxyType::AnyTLS:
                 proxy = "AnyTLS," + hostname + "," + port + ",\"" + password + "\"";
-                if (!sni.empty())
-                    proxy += ",sni=" + sni;
+                if (!x.SNI.empty())
+                    proxy += ",sni=" + x.SNI;
                 if (!scv.is_undef())
                     proxy += ",skip-cert-verify=" + std::string(scv.get() ? "true" : "false");
                 break;

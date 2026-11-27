@@ -28,10 +28,15 @@ jobs:
           node deploy/test_multiplier_filter.js
       - name: Build converter and web from this checkout
         run: |
-          docker build --build-arg THREADS=2 -t wwmm/subconverter:20261105 .
-          docker build -f deploy/Dockerfile.web -t wwmm/sub-web:20261105 .
+          docker build --build-arg THREADS=2 -t wwmm/subconverter:20261127-anytls-sni .
+          docker build -f deploy/Dockerfile.web -t wwmm/sub-web:20261127-purpose .
+      - name: Verify AnyTLS SNI on the built converter
+        run: |
+          docker run -d --name anytls-test -p 127.0.0.1:25500:25500 wwmm/subconverter:20261127-anytls-sni
+          curl --retry 10 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:25500/version
+          python3 tests/test_anytls_sni.py
       - name: Export deployment images
-        run: docker save wwmm/subconverter:20261105 wwmm/sub-web:20261105 | gzip > wwmm-images.tar.gz
+        run: docker save wwmm/subconverter:20261127-anytls-sni wwmm/sub-web:20261127-purpose | gzip > wwmm-images.tar.gz
       - uses: actions/upload-artifact@v4
         with:
           name: wwmm-images-${{ github.sha }}

@@ -6,15 +6,18 @@
 
 ## 用途池
 
-| Sub-Store 内部名称 | 显示名称 | 用途标记 | 默认来源与筛选 |
-| --- | --- | --- | --- |
-| wm-balance | WM 均衡 | `[WM]` | 全部 WWMM，加 69YUN 香港 |
-| daily-main | 日常主用 | `[DAILY]` | BW、69YUN |
-| ai-primary | AI 优先 | `[AI]` | 全部 WWMM，加 69YUN 日本 |
-| ai-backup | AI 后备 | `[AI-BACKUP]` | MESL |
-| last-resort | 最后备用 | `[BACKUP]` | 良心云 |
+| 组合内部名 | 用途 | 标记 |
+| --- | --- | --- |
+| wm-balance | 日常优质亚太 | `[QUALITY]` |
+| daily-main | 日常主用 | `[DAILY]` |
+| ai-primary | AI 日本精选 | `[AI]` |
+| ai-backup | AI 地区节点 | `[AI-REGION]` |
+| media | 流媒体可用 | `[MEDIA]` |
+| emby | Emby 可用 | `[EMBY]` |
+| last-resort | 日常最后备用 | `[BACKUP]` |
+| ai-last | AI 最后备用 | `[AI-LAST]` |
 
-当前五条源订阅均已加入“倍率上限 2x（排除 >2x）”操作，因此单独订阅和所有组合都只保留不超过 2 倍的节点；未标倍率的节点保留。新增源订阅时，在“节点操作”中沿用这一过滤，规则定义在 `multiplier-filter.json`。`apply_multiplier_filter.py` 会先备份，再为全部源订阅幂等添加该操作，不改变其他节点操作。
+每个组合过滤说明行和超过 2 倍的节点，保留 2 倍及未标倍率的节点。地区按节点名识别，流媒体与 Emby 可独立更换来源。
 
 在 Sub-Store 的组合订阅中调整成员、筛选、顺序和显示名称。保留组合内部名称与最后的“用途标记”重命名操作。解锁预设或重新生成时，服务会读取组合当前的显示名称及可用清单，客户端更新时使用现有下载链接。
 
@@ -73,7 +76,7 @@ python3 /opt/sub/source/deploy/verify.py --private-dir /opt/sub/private
 
 Egern 支持位于本仓库的生成网关层，C++ 转换器继续解析同一份 INI 并生成 Clash 中间结果；网关再转换节点、策略组和规则。裸 C++ 二进制本身尚未新增 `target=egern`。不要绕过网关发布其内部端口。
 
-Egern 在现有 57 个策略组之外增加“🧠 日常智能”：使用 WM 池的节点，在日常故转中接替原来的 WM 均衡位置；香港→日本→狮城→台湾→美国→其他主用→LX 的顺序保持。原 WM 均衡保留为手动选项。AI 优先、AI 后备在各自池内使用 Smart，AI 外层仍为故转，Gary02 继续只用于专用组。
+Egern 的地区叶子组使用 Smart，跨地区使用有序故转。YouTube、Telegram、OpenAI、Claude、Gemini 可独立选择地区。手选保留空地区入口，自动链跳过空档。
 
 专用设置里的 `_wwmm` 只供服务器使用，不写入客户端配置：
 

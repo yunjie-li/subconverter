@@ -13,6 +13,7 @@ import threading
 import time
 import tempfile
 import egern
+import purpose_output
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, quote, urlencode, urlsplit
 from urllib.request import Request, urlopen
@@ -286,7 +287,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def private_output(self, target, data, pools):
         body, headers = convert(self.private_profile(target, data, pools), True)
-        if target == 'loon': body = adapt_loon(body)
+        if target == 'loon':
+            body = purpose_output.loon(adapt_loon(body))
+        else:
+            body = purpose_output.clash(body)
         if target == 'egern': body = adapt_egern(body, True, self.private_downloads(data)[target])
         return body, headers
 

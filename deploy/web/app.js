@@ -133,9 +133,8 @@ $('private-form').addEventListener('submit', (event) => {
     const data = await response.json();
     if (Array.isArray(data.pools)) showPools(data.pools);
     result(data.download, target, data, true);
-    const missing = data.pool_counts && !data.pool_counts['AI-BACKUP'];
     const warnings = data.warnings && data.warnings.length ? ' Egern 已略过进程名等不支持的规则，详情见下载文件顶部注释。' : '';
-    message((missing ? '已生成。AI 后备池当前没有可用节点，请在 Sub-Store 检查 MESL 订阅；其他池继续按故转顺序使用。' : '已生成并验证。客户端继续使用这条固定链接获取最新配置。') + warnings);
+    message('已生成并验证。客户端继续使用这条固定链接获取最新配置。' + warnings);
   });
 });
 $('lock').addEventListener('click', () => {

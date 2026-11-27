@@ -1,9 +1,10 @@
 [
   {
-    "name": "wm-balance",
+    "name": "daily-quality",
     "displayName": "日常优质亚太",
     "subscriptions": [
       "BW",
+      "MESL",
       "69YUN"
     ],
     "ignoreFailedRemoteSub": true,

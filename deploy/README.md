@@ -8,7 +8,7 @@
 
 | 组合内部名 | 用途 | 标记 |
 | --- | --- | --- |
-| wm-balance | 日常优质亚太 | `[QUALITY]` |
+| daily-quality | 日常优质亚太 | `[QUALITY]` |
 | daily-main | 日常主用 | `[DAILY]` |
 | ai-primary | AI 日本精选 | `[AI]` |
 | ai-backup | AI 地区节点 | `[AI-REGION]` |
@@ -16,6 +16,8 @@
 | emby | Emby 可用 | `[EMBY]` |
 | last-resort | 日常最后备用 | `[BACKUP]` |
 | ai-last | AI 最后备用 | `[AI-LAST]` |
+
+「日常优质亚太」从选定来源筛入台湾、日本、韩国和新加坡，供日常香港故障后使用。原有的 WM 均衡可以在 Sub-Store 单独维护。
 
 每个组合过滤说明行和超过 2 倍的节点，保留 2 倍及未标倍率的节点。地区按节点名识别，流媒体与 Emby 可独立更换来源。
 
@@ -40,7 +42,7 @@
 
 私有目录和文件归属 `10001:10001`，目录权限 `700`，文件权限 `600`。使用会替换文件的编辑器时，应保持原归属和权限。私有模板中只维护个人设置，节点、策略组和业务规则由共用 INI 生成。保留同一份 `ca-p12` 和 `ca-passphrase`，更新完整配置时才能沿用设备已安装的证书。
 
-动态预设使用服务器私有的 Sub-Store 接口根地址 `substore_base`，以及参与生成的组合内部名称列表 `substore_pools`。从旧档案迁移时，可从组合下载地址的 `/download/collection/` 前一段取得根地址，然后删除两个私有档案里的 `url`。例如启用 `["wm-balance", "daily-main", "ai-primary", "ai-backup", "last-resort"]`。列表同时决定展示和生成顺序。Sub-Store 中删除某个组合后，它会从预设与生成结果中移除。新增用途池时，将内部名称加入列表，并在共用 INI 中按用途标记引用它。
+动态预设使用服务器私有的 Sub-Store 接口根地址 `substore_base`，以及参与生成的组合内部名称列表 `substore_pools`。从旧档案迁移时，可从组合下载地址的 `/download/collection/` 前一段取得根地址，然后删除两个私有档案里的 `url`。例如启用 `["daily-quality", "daily-main", "ai-primary", "ai-backup", "last-resort"]`。列表同时决定展示和生成顺序。Sub-Store 中删除某个组合后，它会从预设与生成结果中移除。新增用途池时，将内部名称加入列表，并在共用 INI 中按用途标记引用它。
 
 修改模板后下次获取配置生效；修改转换器偏好需要重启对应容器。远程 INI 的缓存为 60 秒。Loon 远程规则、插件资源更新和整份主配置的重新导入是不同操作，服务器不会替设备安装或信任新证书。
 

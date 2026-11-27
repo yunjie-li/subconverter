@@ -30,12 +30,13 @@ def main():
     backup = directory / ('multiplier-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ') + '.json')
     fd = os.open(backup, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
     with os.fdopen(fd, 'w') as file: json.dump({'subscriptions': subs, 'collections': collections}, file, ensure_ascii=False)
+    managed_names = {operation['customName'], '倍率上限 2x（排除 >2x）'}
     for sub in subs:
-        existing = next((item for item in sub.get('process', []) if item.get('customName') == operation['customName']), None)
+        existing = next((item for item in sub.get('process', []) if item.get('customName') in managed_names), None)
         replacement = deepcopy(operation)
         if existing and existing.get('id'):
             replacement['id'] = existing['id']
-        process = [item for item in sub.get('process', []) if item.get('customName') != operation['customName']]
+        process = [item for item in sub.get('process', []) if item.get('customName') not in managed_names]
         process.append(replacement)
         process = ensure_operation_ids(process)
         if args.apply:
